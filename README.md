@@ -3,6 +3,8 @@
 A simple, full-screen Marwadi folk music player. Astro + React + TypeScript,
 plain CSS (no framework), works on mobile and desktop.
 
+see live on [https://marwadi.abcdkbd.com](https://marwadi.abcdkbd.com)
+
 ## Run it locally
 
 ```bash
@@ -63,11 +65,6 @@ any static host works.
 4. Deploy. If your audio also lives on R2, you can attach both to the same
    Cloudflare account/domain.
 
-**Vercel / Netlify**
-
-- Build command: `npm run build`
-- Output directory: `dist`
-- Framework preset: Astro (auto-detected)
 
 ## Structure
 
