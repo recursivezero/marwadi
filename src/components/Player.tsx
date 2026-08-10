@@ -12,7 +12,7 @@ interface Track {
 }
 
 interface PlayerProps {
-  tracks: Track[];
+  localTracks?: Track[];
 }
 
 function formatTime(seconds: number): string {
@@ -22,7 +22,7 @@ function formatTime(seconds: number): string {
   return `${m}:${s.toString().padStart(2, "0")}`;
 }
 
-export default function Player() {
+export default function Player({ localTracks }: PlayerProps) {
   const audioRef = useRef<HTMLAudioElement | null>(null);
   const [trackIndex, setTrackIndex] = useState(0);
   const [isPlaying, setIsPlaying] = useState(false);
@@ -31,11 +31,11 @@ export default function Player() {
   const [duration, setDuration] = useState(0);
   const [showPlaylist, setShowPlaylist] = useState(false);
   const [clock, setClock] = useState(() => new Date());
-
-  const [tracks, setTracks] = useState<Track[]>([]);
-  const [tracksLoading, setTracksLoading] = useState(true);
+  const [tracks, setTracks] = useState<Track[]>(localTracks ?? []);
+  const [tracksLoading, setTracksLoading] = useState(!localTracks);
 
   useEffect(() => {
+    if (localTracks) return;
     fetch("/api/tracks")
       .then((response) => {
         if (!response.ok) {
@@ -53,7 +53,7 @@ export default function Player() {
       .finally(() => {
         setTracksLoading(false);
       });
-  }, []);
+  }, [localTracks]);
 
   useEffect(() => {
     const timer = setInterval(() => setClock(new Date()), 1000);
@@ -65,6 +65,35 @@ export default function Player() {
     if (!audio) return;
     audio.muted = isMuted;
   }, [isMuted]);
+
+  useEffect(() => {
+    const audio = audioRef.current;
+    if (!audio) return;
+
+    const onTimeUpdate = () => setCurrentTime(audio.currentTime);
+    const onLoadedMeta = () => setDuration(audio.duration);
+    const onEnded = () => goNext();
+
+    audio.addEventListener("timeupdate", onTimeUpdate);
+    audio.addEventListener("loadedmetadata", onLoadedMeta);
+    audio.addEventListener("ended", onEnded);
+    return () => {
+      audio.removeEventListener("timeupdate", onTimeUpdate);
+      audio.removeEventListener("loadedmetadata", onLoadedMeta);
+      audio.removeEventListener("ended", onEnded);
+    };
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [trackIndex, tracks.length]);
+
+  useEffect(() => {
+    const audio = audioRef.current;
+    if (!audio) return;
+    if (isPlaying) {
+      audio.play().catch(() => setIsPlaying(false));
+    } else {
+      audio.pause();
+    }
+  }, [isPlaying, trackIndex]);
 
   if (tracksLoading) {
     return <div>Loading playlist...</div>;
@@ -85,35 +114,6 @@ export default function Player() {
   }
 
   const track = tracks[trackIndex];
-
-  useEffect(() => {
-    const audio = audioRef.current;
-    if (!audio) return;
-
-    const onTimeUpdate = () => setCurrentTime(audio.currentTime);
-    const onLoadedMeta = () => setDuration(audio.duration);
-    const onEnded = () => goNext();
-
-    audio.addEventListener("timeupdate", onTimeUpdate);
-    audio.addEventListener("loadedmetadata", onLoadedMeta);
-    audio.addEventListener("ended", onEnded);
-    return () => {
-      audio.removeEventListener("timeupdate", onTimeUpdate);
-      audio.removeEventListener("loadedmetadata", onLoadedMeta);
-      audio.removeEventListener("ended", onEnded);
-    };
-    // eslint-disable-next-line react-hooks/exhaustive-deps
-  }, [trackIndex]);
-
-  useEffect(() => {
-    const audio = audioRef.current;
-    if (!audio) return;
-    if (isPlaying) {
-      audio.play().catch(() => setIsPlaying(false));
-    } else {
-      audio.pause();
-    }
-  }, [isPlaying, trackIndex]);
 
   function togglePlay() {
     setIsPlaying((p) => !p);

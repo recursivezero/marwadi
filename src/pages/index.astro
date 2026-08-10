@@ -1,4 +1,5 @@
 ---
+import { tracks } from "@/data/tracks.local";
 import BaseLayout from "@/layouts/BaseLayout.astro";
 import Background from "../components/Background.astro";
 import Player from "../components/Player";
@@ -9,11 +10,13 @@ const meta = {
   title: "Marwadi Club",
   description: "A marwadi playlist on the go"
 };
+
+const localTracks = import.meta.env.DEV ? (tracks as any) : undefined;
 ---
 
 <BaseLayout meta={meta} >
   <body>
     <Background />
-    <Player client:load  />
+    <Player localTracks={localTracks} client:load  />
   </body>
 </BaseLayout>
