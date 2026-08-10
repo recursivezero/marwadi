@@ -1,9 +1,9 @@
 {
   "name": "@recursivezero/marwadi",
-  "version": "0.0.2",
+  "version": "0.0.3",
   "private": false,
   "type": "module",
-  "displayName": "RecursiveZeroTemplate",
+  "displayName": "Marwadi Playlist",
   "description": "This is the official repository for marwadi playlist.",
   "publisher": "@recursivezero",
   "homepage": "https://github.com/recursivezero/marwadi/blob/main/README.md",

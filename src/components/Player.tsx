@@ -1,6 +1,15 @@
 import { useEffect, useRef, useState } from "react";
-import type { Track } from "../data/tracks";
+//import type { Track } from "../data/tracks.local";
 import MandalaCover from "./MandalaCover";
+
+interface Track {
+  id: string;
+  title: string;
+  titleHindi?: string;
+  artist: string;
+  src: string;
+  cover: number;
+}
 
 interface PlayerProps {
   tracks: Track[];
@@ -13,7 +22,7 @@ function formatTime(seconds: number): string {
   return `${m}:${s.toString().padStart(2, "0")}`;
 }
 
-export default function Player({ tracks }: PlayerProps) {
+export default function Player() {
   const audioRef = useRef<HTMLAudioElement | null>(null);
   const [trackIndex, setTrackIndex] = useState(0);
   const [isPlaying, setIsPlaying] = useState(false);
@@ -22,6 +31,29 @@ export default function Player({ tracks }: PlayerProps) {
   const [duration, setDuration] = useState(0);
   const [showPlaylist, setShowPlaylist] = useState(false);
   const [clock, setClock] = useState(() => new Date());
+
+  const [tracks, setTracks] = useState<Track[]>([]);
+  const [tracksLoading, setTracksLoading] = useState(true);
+
+  useEffect(() => {
+    fetch("/api/tracks")
+      .then((response) => {
+        if (!response.ok) {
+          throw new Error(`Failed to load tracks: ${response.status}`);
+        }
+
+        return response.json();
+      })
+      .then((data: Track[]) => {
+        setTracks(data);
+      })
+      .catch((error) => {
+        console.error("Failed to load playlist:", error);
+      })
+      .finally(() => {
+        setTracksLoading(false);
+      });
+  }, []);
 
   useEffect(() => {
     const timer = setInterval(() => setClock(new Date()), 1000);
@@ -33,6 +65,10 @@ export default function Player({ tracks }: PlayerProps) {
     if (!audio) return;
     audio.muted = isMuted;
   }, [isMuted]);
+
+  if (tracksLoading) {
+    return <div>Loading playlist...</div>;
+  }
 
   if (tracks.length === 0) {
     return (
@@ -116,9 +152,7 @@ export default function Player({ tracks }: PlayerProps) {
       <audio ref={audioRef} src={track.src} preload="metadata" />
 
       <div className="player__topbar">
-        <span className="player__time">
-          {clock.toLocaleTimeString([], { hour: "2-digit", minute: "2-digit" })}
-        </span>
+        <span className="player__time">{clock.toLocaleTimeString([], { hour: "2-digit", minute: "2-digit" })}</span>
         <button
           type="button"
           className="mute-button"
@@ -146,16 +180,11 @@ export default function Player({ tracks }: PlayerProps) {
 
       <div className="stage">
         <div className="disc-wrap">
-          <MandalaCover
-            variant={typeof track.cover === "number" ? track.cover : 1}
-            spinning={isPlaying}
-          />
+          <MandalaCover variant={typeof track.cover === "number" ? track.cover : 1} spinning={isPlaying} />
         </div>
 
         <div className="meta">
-          {track.titleHindi && (
-            <p className="meta__hindi">{track.titleHindi}</p>
-          )}
+          {track.titleHindi && <p className="meta__hindi">{track.titleHindi}</p>}
           <h1 className="meta__title">{track.title}</h1>
           <p className="meta__artist">{track.artist}</p>
         </div>
@@ -179,21 +208,13 @@ export default function Player({ tracks }: PlayerProps) {
         </div>
 
         <div className="controls">
-          <button
-            className="ctrl ctrl--secondary"
-            onClick={goPrev}
-            aria-label="Previous track"
-          >
+          <button className="ctrl ctrl--secondary" onClick={goPrev} aria-label="Previous track">
             <svg viewBox="0 0 24 24" fill="currentColor">
               <path d="M6 6h2v12H6zm3.5 6 9-6v12z" />
             </svg>
           </button>
 
-          <button
-            className="ctrl ctrl--main"
-            onClick={togglePlay}
-            aria-label={isPlaying ? "Pause" : "Play"}
-          >
+          <button className="ctrl ctrl--main" onClick={togglePlay} aria-label={isPlaying ? "Pause" : "Play"}>
             {isPlaying ? (
               <svg viewBox="0 0 24 24" fill="currentColor">
                 <path d="M7 5h4v14H7zm6 0h4v14h-4z" />
@@ -205,21 +226,14 @@ export default function Player({ tracks }: PlayerProps) {
             )}
           </button>
 
-          <button
-            className="ctrl ctrl--secondary"
-            onClick={goNext}
-            aria-label="Next track"
-          >
+          <button className="ctrl ctrl--secondary" onClick={goNext} aria-label="Next track">
             <svg viewBox="0 0 24 24" fill="currentColor">
               <path d="M16 6h2v12h-2zM5.5 6l9 6-9 6z" />
             </svg>
           </button>
         </div>
 
-        <button
-          className="playlist-toggle"
-          onClick={() => setShowPlaylist(true)}
-        >
+        <button className="playlist-toggle" onClick={() => setShowPlaylist(true)}>
           <svg viewBox="0 0 24 24" fill="currentColor" width="18" height="18">
             <path d="M4 6h16v2H4zm0 5h16v2H4zm0 5h10v2H4z" />
           </svg>
@@ -227,16 +241,10 @@ export default function Player({ tracks }: PlayerProps) {
         </button>
       </div>
 
-      <div
-        className={`playlist-panel ${showPlaylist ? "playlist-panel--open" : ""}`}
-      >
+      <div className={`playlist-panel ${showPlaylist ? "playlist-panel--open" : ""}`}>
         <div className="playlist-panel__header">
           <h2>Playlist</h2>
-          <button
-            className="playlist-panel__close"
-            onClick={() => setShowPlaylist(false)}
-            aria-label="Close playlist"
-          >
+          <button className="playlist-panel__close" onClick={() => setShowPlaylist(false)} aria-label="Close playlist">
             <svg viewBox="0 0 24 24" fill="currentColor" width="20" height="20">
               <path d="M18.3 5.71 12 12l6.3 6.29-1.41 1.42L10.59 13.4 4.3 19.7l-1.41-1.41L9.17 12 2.89 5.71 4.3 4.29l6.29 6.3 6.29-6.3z" />
             </svg>
@@ -272,9 +280,7 @@ export default function Player({ tracks }: PlayerProps) {
         </ul>
       </div>
 
-      {showPlaylist && (
-        <div className="scrim" onClick={() => setShowPlaylist(false)} />
-      )}
+      {showPlaylist && <div className="scrim" onClick={() => setShowPlaylist(false)} />}
     </div>
   );
 }

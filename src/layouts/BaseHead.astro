@@ -6,7 +6,7 @@ const { title, description,  } = Astro.props;
 
 const siteTitle = `${title} ${siteConfig.title}`;
 const canonicalURL = new URL(Astro.url.pathname, Astro.site);
-const socialImageURL = new URL("/images/marwadi.jpg", Astro.url).href;
+const socialImageURL = new URL("/images/marwadi.png", Astro.url).href;
 ---
 
 <meta charset="utf-8" />
@@ -28,7 +28,7 @@ const socialImageURL = new URL("/images/marwadi.jpg", Astro.url).href;
 <meta name="author" content={siteConfig.author} />
 
 {/* Additional Meta Tags */}
-<meta name="robots" content="index, nofollow" />
+<meta name="robots" content="index, follow" />
 <meta name="application-name" content={siteConfig.title} />
 <meta name="apple-mobile-web-app-title" content={siteConfig.title} />
 

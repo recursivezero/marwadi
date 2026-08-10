@@ -2,7 +2,6 @@
 import BaseLayout from "@/layouts/BaseLayout.astro";
 import Background from "../components/Background.astro";
 import Player from "../components/Player";
-import { tracks } from "../data/tracks";
 import "../styles/global.css";
 import "../styles/player.css";
 
@@ -15,6 +14,6 @@ const meta = {
 <BaseLayout meta={meta} >
   <body>
     <Background />
-    <Player client:load tracks={tracks} />
+    <Player client:load  />
   </body>
 </BaseLayout>
