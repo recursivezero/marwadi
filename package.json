@@ -1,19 +1,20 @@
 {
-  "name": "@recursivezero/template",
-  "version": "0.2.0",
+  "name": "@recursivezero/marwadi",
+  "version": "0.0.1",
   "private": false,
+  "type": "module",
   "displayName": "RecursiveZeroTemplate",
-  "description": "This is a template repository.",
+  "description": "This is the official repository for marwadi playlist.",
   "publisher": "@recursivezero",
-  "homepage": "https://github.com/recursivezero/template/blob/main/README.md",
+  "homepage": "https://github.com/recursivezero/marwadi/blob/main/README.md",
   "license": "MIT",
   "bugs": {
-    "url": "https://github.com/recursivezero/template/issues",
-    "email": "recursivezero@outlook.com"
+    "url": "https://github.com/recursivezero/marwadi/issues",
+    "email": "support@recursivezero.com"
   },
   "repository": {
     "type": "git",
-    "url": "https://github.com/recursivezero/template.git"
+    "url": "https://github.com/recursivezero/marwadi.git"
   },
   "keywords": [
     "project",
@@ -26,23 +27,31 @@
     "name": "Recursive Zero",
     "email": "recursivezero@outlook.com"
   },
-  "contributors": [ {
+  "contributors": [
+    {
       "name": "Keshav Mohta",
       "email": "xkeshav@gmail.com"
-    } ],
-  "main": "src/index.js",
+    }
+  ],
   "scripts": {
-    "start": "node src/index.js"
+    "dev": "astro dev",
+    "start": "astro dev",
+    "build": "astro build",
+    "preview": "astro preview"
   },
   "dependencies": {
-    "@xkeshav/day": "latest",
-    "@xkeshav/watch": "latest"
+    "@astrojs/react": "^4.2.0",
+    "@astrojs/sitemap": "^3.7.3",
+    "astro": "^5.1.1",
+    "react": "^18.3.1",
+    "react-dom": "^18.3.1"
   },
-  "timestamp": {
-    "createdOn": "Fri, Oct 05, 2024"
+  "devDependencies": {
+    "@types/node": "^26.2.0",
+    "@types/react": "^18.3.12",
+    "@types/react-dom": "^18.3.1",
+    "typescript": "^5.7.2"
   },
-  "devDependencies": { },
-  "peerDependencies": { },
   "browserslist": {
     "production": [
       ">0.2%",

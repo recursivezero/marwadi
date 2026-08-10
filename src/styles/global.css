@@ -1,0 +1,69 @@
+@import url("https://fonts.googleapis.com/css2?family=Yatra+One&family=Poppins:wght@400;500;600&family=Hind:wght@400;500;600&display=swap");
+
+:root {
+  /* ---- Marwar dusk palette ---- */
+  --night-indigo: #1c1030;
+  --dusk-maroon: #5a2138;
+  --marigold: #e8a33d;
+  --rani-pink: #c6185b;
+  --desert-cream: #f3e4c5;
+  --sand-dim: #b79e78;
+
+  /* ---- type ---- */
+  --font-display: "Yatra One", "Hind", cursive;
+  --font-body: "Poppins", "Hind", sans-serif;
+  --font-devanagari: "Hind", sans-serif;
+
+  --radius-lg: 28px;
+  --radius-md: 16px;
+  --radius-sm: 10px;
+
+  color-scheme: dark;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+html,
+body {
+  margin: 0;
+  padding: 0;
+  width: 100%;
+  height: 100%;
+  background: var(--night-indigo);
+  color: var(--desert-cream);
+  font-family: var(--font-body);
+  overflow: hidden;
+}
+
+body {
+  -webkit-font-smoothing: antialiased;
+  -webkit-tap-highlight-color: transparent;
+}
+
+button {
+  font-family: inherit;
+  color: inherit;
+  cursor: pointer;
+}
+
+::selection {
+  background: var(--rani-pink);
+  color: var(--desert-cream);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+  }
+}
+
+:focus-visible {
+  outline: 2px solid var(--marigold);
+  outline-offset: 3px;
+}

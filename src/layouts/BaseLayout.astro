@@ -1,0 +1,68 @@
+---
+import BaseHead from "@/layouts/BaseHead.astro";
+import Footer from "@/components/Footer.astro";
+import { siteConfig } from "@/site.config.ts";
+
+const {
+  meta: { title, description = siteConfig.description },
+} = Astro.props;
+---
+
+<html lang={siteConfig.lang}>
+  <head>
+    <BaseHead title={title} description={description} />
+  </head>
+  <body id="body" class="body__container" style="overflow: visible;">
+
+    <main id="main" class="main">
+
+      <div class="content" id="mainContent">
+        <slot><p>This is my fallback content, if there is no child passed into slot</p></slot>
+      </div>
+    </main>
+
+    <Footer />
+
+    <script>
+      if ("serviceWorker" in navigator) {
+        navigator.serviceWorker
+          .getRegistrations()
+          .then((registrations) => {
+            const unregisterPromises = registrations.map(async (registration) => {
+              return registration.unregister().then((success) => {
+                if (success) {
+                  console.log("Successfully unregistered service worker:", registration.scope);
+                } else {
+                  console.warn("Failed to unregister service worker:", registration.scope);
+                }
+                return success;
+              });
+            });
+            return Promise.all(unregisterPromises);
+          })
+          .then(() => {
+            if (!import.meta.env.DEV) {
+              window.addEventListener("load", () => {
+                navigator.serviceWorker
+                  .register("/service-worker.js", { scope: "/" })
+                  .then((registration) => {
+                    console.log("Service Worker successfully registered:", registration.scope);
+                    registration.update().then(() => {
+                      console.log("Service Worker checked for updates");
+                    });
+                  })
+                  .catch((error) => {
+                    console.error("Service Worker registration failed:", error);
+                  });
+              });
+            } else {
+              console.log("Service Worker registration skipped in development mode");
+            }
+          })
+          .catch((error) => {
+            console.error("Service Worker cleanup failed:", error);
+          });
+      }
+    </script>
+  </body>
+</html>
