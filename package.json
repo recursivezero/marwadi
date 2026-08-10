@@ -1,6 +1,6 @@
 {
   "name": "@recursivezero/marwadi",
-  "version": "0.0.1",
+  "version": "0.0.2",
   "private": false,
   "type": "module",
   "displayName": "RecursiveZeroTemplate",
@@ -17,15 +17,15 @@
     "url": "https://github.com/recursivezero/marwadi.git"
   },
   "keywords": [
-    "project",
+    "marwadi",
     "github",
     "recursive",
     "zero",
-    "recursivezero"
+    "playlist"
   ],
   "author": {
     "name": "Recursive Zero",
-    "email": "recursivezero@outlook.com"
+    "email": "support@recursivezero.com"
   },
   "contributors": [
     {

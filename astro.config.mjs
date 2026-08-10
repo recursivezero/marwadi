@@ -21,9 +21,6 @@ export default defineConfig({
   sitemap(),
   ],
   output: "static",
-  build: {
-    format: "directory"
-  },
   prefetch: {
     prefetchAll: true
   },
