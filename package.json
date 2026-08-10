@@ -40,6 +40,7 @@
     "preview": "astro preview"
   },
   "dependencies": {
+    "@astrojs/partytown": "^2.1.7",
     "@astrojs/react": "^4.2.0",
     "@astrojs/sitemap": "^3.7.3",
     "astro": "^5.1.1",

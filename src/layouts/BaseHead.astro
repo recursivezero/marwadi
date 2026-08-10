@@ -6,7 +6,7 @@ const { title, description,  } = Astro.props;
 
 const siteTitle = `${title} ${siteConfig.title}`;
 const canonicalURL = new URL(Astro.url.pathname, Astro.site);
-const socialImageURL = new URL("/images/marwadi.png", Astro.url).href;
+const socialImageURL = new URL("/images/marwadi.jpg", Astro.url).href;
 ---
 
 <meta charset="utf-8" />
@@ -15,9 +15,9 @@ const socialImageURL = new URL("/images/marwadi.png", Astro.url).href;
 <title>{siteTitle}</title>
 
 {/* Icons / Favicon */}
-<link rel="icon" href="/images/favicon.png" type="image/png" sizes="96x96" />
-<link rel="icon" href="/favicon.ico" type="image/x-icon" />
-<link rel="shortcut icon" href="/favicon.ico" />
+<link rel="icon" href="/favicon.svg" type="image/png" sizes="96x96" />
+<link rel="icon" href="/favicon.svg" type="image/x-icon" />
+<link rel="shortcut icon" href="/favicon.svg" />
 <link rel="apple-touch-icon" href="/apple-touch-icon.png" sizes="180x180" />
 <link rel="manifest" href="/manifest.webmanifest" />
 <link rel="canonical" href={canonicalURL} />
@@ -70,7 +70,7 @@ const socialImageURL = new URL("/images/marwadi.png", Astro.url).href;
 <!--<Analytics />-->
 <!-- Google tag (gtag.js) -->
 
-<script async type="text/partytown" src="https://www.googletagmanager.com/gtag/js?id=G-GV20S7JE8Q" is:inline></script>
+<script async type="text/partytown" src="https://www.googletagmanager.com/gtag/js?id=G-RH7GW75R5P" is:inline></script>
 
 <script type="text/partytown" is:inline>
   window.dataLayer = window.dataLayer || [];
@@ -79,7 +79,6 @@ const socialImageURL = new URL("/images/marwadi.png", Astro.url).href;
   }
   gtag("js", new Date());
 
-  gtag("config", "G-GV20S7JE8Q");
+  gtag("config", "G-RH7GW75R5P");
 </script>
 
-<!--<ClientRouter />-->
